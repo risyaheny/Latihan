@@ -1,0 +1,37 @@
+kmr = { "STANDAR": 300000,
+        "VIP": 500000,
+        "VVIP": 800000,
+}
+
+print ("==PIILIH TIPE KAMAR RUMAH SAKIT==")
+i= 1
+for tipe in kmr:
+  for harga in [kmr[tipe]]:
+    print(f" {i}. {tipe} : Rp {harga:,}")
+    i+= 1
+
+print ("\n== INPUT DATA PASIEN==")
+
+t_kmr = input("tipe kamar (STANDAR/VIP/VVIP): ").upper()
+inap = int(input("lama opname (hari): "))
+byr = input("jenis bayar (BPJS/NON-BPJS): ").upper()
+
+if t_kmr not in kmr:
+  print("Tipe kamar tidak tersedia")
+  exit()
+
+permlm = kmr[t_kmr]
+total = permlm*inap
+
+diskon = 0
+if byr == "BPJS":
+    diskon = total * 0.20
+
+ttl_dskn = total - diskon
+
+print("\n== RINCIAN BIAYA RAWAT INAP ==")
+print(F"Tipe kamar      : {t_kmr}")
+print(F"Harga permalam  : Rp {permlm:,}")
+print(F"Lama opname     : {inap} hari")
+print(F"Diskon          : Rp {diskon:,}")
+print(F"Total biaya     : Rp {ttl_dskn:,}")
